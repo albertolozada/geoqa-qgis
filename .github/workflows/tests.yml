@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  qgis:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: ["3.44", "4.2"]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: qgis
+          create-args: qgis=${{ matrix.qgis }} pytest
+          cache-environment: true
+      - name: Link libdraco.so.9 if the conda build needs it
+        # The conda-forge qgis 4.2 build links libdraco.so.9 but the environment
+        # resolves draco 1.5.9 (libdraco.so.11). Draco is only used for 3D tiles.
+        run: |
+          if [ ! -e "$CONDA_PREFIX/lib/libdraco.so.9" ] && [ -e "$CONDA_PREFIX/lib/libdraco.so.11" ]; then
+            ln -s libdraco.so.11 "$CONDA_PREFIX/lib/libdraco.so.9"
+          fi
+      - name: Build the synthetic sample
+        run: python scripts/make_sample_data.py
+      - name: Run the tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q tests

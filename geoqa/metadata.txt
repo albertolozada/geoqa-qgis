@@ -1,0 +1,17 @@
+[general]
+name=GeoQA
+qgisMinimumVersion=3.44
+qgisMaximumVersion=4.99
+description=Inventario de entregas cartográficas y conciliación de superficies vectoriales y ráster.
+about=Herramientas de control de calidad para capas de proyectos forestales y de carbono: inventario de una entrega cartográfica, conciliación de superficies declaradas frente a calculadas, superficies ráster por zona y panel de matrices de transición entre dos mapas de cobertura.
+version=0.4.1
+author=Alberto Lozada Silva
+email=
+homepage=https://github.com/albertolozada/geoqa-qgis
+repository=https://github.com/albertolozada/geoqa-qgis
+tracker=https://github.com/albertolozada/geoqa-qgis/issues
+tags=quality control,area,raster,land cover,transition matrix,forestry,carbon
+category=Analysis
+hasProcessingProvider=yes
+experimental=False
+changelog=0.4.1 Versión pública: correcciones menores, compatibilidad con QGIS 4 y pruebas automáticas.
