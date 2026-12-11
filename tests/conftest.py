@@ -37,3 +37,12 @@ def sample():
 @pytest.fixture(scope="session")
 def plugin():
     return _plugin
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Unload the plugin and close QGIS before Python tears the bindings down."""
+    from qgis.core import QgsProject
+
+    _plugin.unload()
+    QgsProject.instance().clear()
+    _app.exitQgis()
